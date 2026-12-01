@@ -34,8 +34,10 @@ public class PessoaService {
         Pessoa pessoa = pessoaRepository.findById(id).orElse(null);
 
         if(pessoa != null){
+            String email = dto.email().toLowerCase();
+
             if (pessoaRepository.existsByEmailAndIdNot(dto.email(), id)) {
-                throw new EmailJaCadastradoException(dto.email());
+                throw new EmailJaCadastradoException(email);
             }
 
             pessoa.setNome(dto.nome());
@@ -51,12 +53,14 @@ public class PessoaService {
 
     @Transactional
     public PessoaRespostaDTO criarPessoa(PessoaEntradaDTO dto) {
-        if (pessoaRepository.existsByEmail(dto.email())) {
-            throw new EmailJaCadastradoException(dto.email());
+        String email = dto.email().toLowerCase();
+
+        if (pessoaRepository.existsByEmail(email)) {
+            throw new EmailJaCadastradoException(email);
         }
 
         Pessoa pessoa = new Pessoa(
-                dto.nome(), dto.email(), dto.area(), dto.senioridade());
+                dto.nome(), email, dto.area(), dto.senioridade());
 
         pessoa =  pessoaRepository.save(pessoa);
 

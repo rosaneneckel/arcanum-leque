@@ -4,6 +4,8 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
+import java.util.Locale;
+
 public record PessoaEntradaDTO(
         @NotBlank(message = "O nome é obrigatório")
         @Size(max = 120, message = "O nome deve ter no máximo 120 caracteres")
@@ -15,4 +17,10 @@ public record PessoaEntradaDTO(
         @Size(max = 50, message = "A área deve ter no máximo 50 caracteres")
         String area,
         Senioridade senioridade) {
+
+        public PessoaEntradaDTO {
+            if (email != null) {
+                email = email.trim().toLowerCase(Locale.ROOT);
+            }
+        }
 }
